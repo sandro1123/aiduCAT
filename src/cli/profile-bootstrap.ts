@@ -39,6 +39,10 @@ export async function createBootstrapProfileConfig(
     input.agentKind === 'opencode' || input.agentKind === 'openchamber'
       ? { binaryPath: process.env.LARK_CHANNEL_OPENCODE_BIN ?? 'opencode' }
       : undefined;
+  const pi =
+    input.agentKind === 'pi'
+      ? { binaryPath: process.env.LARK_CHANNEL_PI_BIN ?? 'pi' }
+      : undefined;
   const profile = createDefaultProfileConfig({
     agentKind: input.agentKind,
     accounts: input.accounts,
@@ -48,6 +52,7 @@ export async function createBootstrapProfileConfig(
     ...(hermes ? { hermes } : {}),
     ...(dsh ? { dsh } : {}),
     ...(opencode ? { opencode } : {}),
+    ...(pi ? { pi } : {}),
   });
   if (workspace) {
     profile.workspaces = {
